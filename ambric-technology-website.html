@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ambric Technology Corporation | Consulting Engineers & Surveyors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A3050;
+    --navy-light: #263b8c;
+    --steel: #3A6186;
+    --steel-light: #5A8AA8;
+    --gold: #C8962A;
+    --gold-light: #E4B84A;
+    --cream: #F5F2EC;
+    --white: #FFFFFF;
+    --gray-100: #F0EDE8;
+    --gray-300: #C8C4BC;
+    --gray-500: #8A8680;
+    --gray-700: #4A4742;
+    --text-dark: #1A1714;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,27,42,0.97); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+    border-bottom: 1px solid rgba(200,150,42,0.25);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 42px; height: 42px; background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .nav-logo-mark span { color: var(--navy); font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; }
+  .nav-name { display: flex; flex-direction: column; }
+  .nav-name-top { color: var(--white); font-size: 15px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; }
+  .nav-name-bot { color: var(--gold); font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.2; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 13px; font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 9px 20px; border-radius: 2px; font-weight: 600 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--navy); display: flex; align-items: center;
+    position: relative; overflow: hidden; padding: 120px 5% 80px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(58,97,134,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(58,97,134,0.1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow { position: absolute; top: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(200,150,42,0.07) 0%, transparent 65%); pointer-events: none; }
+  .hero-content { position: relative; max-width: 720px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 24px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 5.5vw, 72px); font-weight: 700; color: var(--white); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-tagline { font-size: 15px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 20px; }
+  .hero-desc { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.6); line-height: 1.75; max-width: 580px; margin-bottom: 44px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary { background: var(--gold); color: var(--navy); text-decoration: none; padding: 14px 30px; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; border-radius: 2px; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { color: rgba(255,255,255,0.75); text-decoration: none; padding: 14px 30px; font-size: 14px; font-weight: 400; border: 1px solid rgba(255,255,255,0.22); border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* MARQUEE */
+  .marquee-band { background: var(--gold); padding: 11px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
+  .marquee-item { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); padding: 0 32px; }
+  .marquee-dot { color: rgba(13,27,42,0.4); vertical-align: middle; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION COMMONS */
+  section { padding: 88px 5%; }
+  .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--steel); margin-bottom: 16px; }
+  .section-label::before { content: ''; display: block; width: 26px; height: 1px; background: var(--steel); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 46px); font-weight: 700; color: var(--navy); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .section-sub { font-size: 16px; font-weight: 300; color: var(--gray-700); line-height: 1.75; max-width: 580px; margin-bottom: 52px; }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
+  .about-history { background: var(--navy); padding: 40px; border-radius: 2px; }
+  .about-history-label { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .about-history p { font-size: 14.5px; font-weight: 300; color: rgba(255,255,255,0.68); line-height: 1.8; margin-bottom: 14px; }
+  .about-history p:last-child { margin-bottom: 0; }
+  .about-pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .about-pill { background: rgba(200,150,42,0.14); border: 1px solid rgba(200,150,42,0.3); color: var(--gold-light); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; }
+  .about-text .section-sub { max-width: none; margin-bottom: 28px; }
+  .about-contact-cards { display: flex; flex-direction: column; gap: 12px; }
+  .contact-mini-card { background: var(--white); border: 1px solid var(--gray-300); padding: 16px 20px; border-radius: 2px; }
+  .contact-mini-label { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); margin-bottom: 4px; }
+  .contact-mini-val { font-size: 14.5px; color: var(--navy); font-weight: 400; }
+  .contact-mini-val a { color: var(--navy-light); text-decoration: none; }
+  .contact-mini-val a:hover { text-decoration: underline; }
+  .offices-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+
+  /* SERVICES */
+  .services-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; margin-bottom: 0; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gray-300); border: 1px solid var(--gray-300); margin-top: 48px; }
+  .service-card { background: var(--white); padding: 36px 32px; position: relative; overflow: hidden; transition: background 0.25s; cursor: default; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .svc-title { color: var(--white); }
+  .service-card:hover .svc-desc { color: rgba(255,255,255,0.5); }
+  .service-card:hover .svc-num { color: rgba(255,255,255,0.07); }
+  .service-card:hover .svc-icon { background: rgba(200,150,42,0.14); }
+  .service-card:hover .svc-icon svg { stroke: var(--gold); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .svc-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: rgba(13,27,42,0.05); line-height: 1; position: absolute; top: 20px; right: 20px; transition: color 0.25s; }
+  .svc-icon { width: 46px; height: 46px; background: var(--gray-100); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: background 0.25s; }
+  .svc-icon svg { width: 20px; height: 20px; stroke: var(--steel); fill: none; stroke-width: 1.5; transition: stroke 0.25s; }
+  .svc-title { font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 10px; line-height: 1.2; transition: color 0.25s; }
+  .svc-desc { font-size: 13.5px; font-weight: 300; color: var(--gray-700); line-height: 1.7; transition: color 0.25s; }
+  .svc-list { margin-top: 10px; padding-left: 0; list-style: none; }
+  .svc-list li { font-size: 12.5px; font-weight: 300; color: var(--gray-500); line-height: 1.6; padding: 2px 0; transition: color 0.25s; }
+  .svc-list li::before { content: '— '; }
+  .service-card:hover .svc-list li { color: rgba(255,255,255,0.4); }
+
+  /* SITE PLANNING PROCESS */
+  .process { background: var(--cream); }
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--gray-300); border: 1px solid var(--gray-300); margin-top: 48px; }
+  .process-step { background: var(--white); padding: 28px 24px; }
+  .process-step-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--gold); opacity: 0.6; line-height: 1; margin-bottom: 10px; }
+  .process-step-title { font-size: 13px; font-weight: 600; color: var(--navy); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+  .process-step-desc { font-size: 13px; font-weight: 300; color: var(--gray-700); line-height: 1.65; }
+
+  /* CONTACT */
+  .contact-section { background: var(--navy); }
+  .contact-section .section-label { color: var(--gold); }
+  .contact-section .section-label::before { background: var(--gold); }
+  .contact-section .section-title { color: var(--white); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .contact-info-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.75; margin-bottom: 36px; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+  .contact-detail-icon { width: 36px; height: 36px; background: rgba(200,150,42,0.14); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-detail-icon svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .contact-detail-lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+  .contact-detail-val { font-size: 14.5px; font-weight: 300; color: rgba(255,255,255,0.8); line-height: 1.5; }
+  .contact-detail-val a { color: rgba(255,255,255,0.75); text-decoration: none; }
+  .contact-detail-val a:hover { color: var(--gold); }
+  .contact-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 28px 0; }
+
+  .contact-form { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 36px; border-radius: 2px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 7px; }
+  .form-input, .form-textarea, .form-select { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 2px; padding: 11px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--white); outline: none; transition: border-color 0.2s; appearance: none; }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.22); }
+  .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--gold); }
+  .form-textarea { height: 96px; resize: vertical; }
+  .form-select option { background: var(--navy-mid); color: var(--white); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-submit { width: 100%; background: var(--gold); color: var(--navy); border: none; padding: 13px; font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: background 0.2s; margin-top: 6px; }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* TRISTATE BAND */
+  .tristate { background: var(--gray-100); padding: 56px 5%; display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
+  .tristate-left .section-title { margin-bottom: 8px; }
+  .tristate-left p { font-size: 15px; font-weight: 300; color: var(--gray-700); line-height: 1.7; max-width: 400px; }
+  .tristate-states { display: flex; gap: 12px; flex-wrap: wrap; }
+  .state-pill { background: var(--white); border: 1px solid var(--gray-300); padding: 16px 22px; border-radius: 2px; display: flex; align-items: center; gap: 10px; min-width: 130px; }
+  .state-abbr { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); }
+  .state-full { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-500); }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(255,255,255,0.07); padding: 36px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+  .fade-up:nth-child(2) { transition-delay: 0.08s; }
+  .fade-up:nth-child(3) { transition-delay: 0.16s; }
+  .fade-up:nth-child(4) { transition-delay: 0.24s; }
+  .fade-up:nth-child(5) { transition-delay: 0.32s; }
+  .fade-up:nth-child(6) { transition-delay: 0.40s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .offices-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .process-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-mark"><span>A</span></div>
+    <div class="nav-name">
+      <span class="nav-name-top">Ambric Technology</span>
+      <span class="nav-name-bot">Consulting Engineers & Surveyors</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Site Planning</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Colwyn, PA &amp; Levittown, PA · Tristate Region</span>
+    <h1>Ability to Transform<br>Your <em>Vision</em><br>Into Reality</h1>
+    <p class="hero-tagline">Consulting Engineers &amp; Surveyors</p>
+    <p class="hero-desc">Ambric Technology Corporation delivers full-service engineering and surveying across Pennsylvania, New Jersey, and Delaware — from conceptual planning to final inspection, taking owners and developers from a grass field to turn key.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Geotechnical Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Civil Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Land Development</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Environmental Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Land Surveying</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Forensic Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Material Testing & Inspection</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Site Planning & Design</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Licensed Professional Engineers & Surveyors</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Geotechnical Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Civil Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Land Development</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Environmental Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Land Surveying</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Forensic Engineering</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Material Testing & Inspection</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Site Planning & Design</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Licensed Professional Engineers & Surveyors</span><span class="marquee-dot"> · </span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-history fade-up">
+      <div class="about-history-label">Company History</div>
+      <p>A professional corporation founded over 50 years ago by Donald D. Meisel, P.E., established to provide full engineering, surveying, and material testing and inspection services to the development and construction industry.</p>
+      <p>In 2000, the corporation was re-organized by Mr. Donald Meisel, P.E., Walter R. Livingston, Jr. FAIA, and Joseph Mulvihill, P.E. In 2012, Mr. Mulvihill, P.E. — having worked with the firm for over 20 years — further expanded the legacy of its founders.</p>
+      <p>Over fifty years, technology has changed extensively across all industries. Ambric's ability to adjust to such changes and provide unmatched services makes it one of the most recognized consulting corporations in the tri-state area.</p>
+      <div class="about-pill-row">
+        <span class="about-pill">50+ Years</span>
+        <span class="about-pill">Tristate Leader</span>
+        <span class="about-pill">Public &amp; Private Sectors</span>
+        <span class="about-pill">National &amp; International</span>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title">Full-Service Engineering &amp; Surveying</h2>
+      <p class="section-sub">Ambric Technology Corporation maintains a highly qualified staff of licensed degreed professionals and technicians with expertise in a wide variety of disciplines, coordinated by a skilled and efficient support team. We approach all projects in a straightforward and logical manner to produce optimum engineering results, with lines of communication always open to our clients.</p>
+
+      <div class="about-contact-cards">
+        <div class="contact-mini-card">
+          <div class="contact-mini-label">Leadership</div>
+          <div class="contact-mini-val">Joseph G. Mulvihill, P.E. — President<br>Michele Heineman — Office Co-Ordinator / Manager</div>
+        </div>
+        <div class="offices-row">
+          <div class="contact-mini-card">
+            <div class="contact-mini-label">Colwyn Office</div>
+            <div class="contact-mini-val">100 Pine Street<br>Colwyn, PA 19023<br>Phone: <a href="tel:2159288930">215-928-8930</a><br>Fax: 215-928-8980</div>
+          </div>
+          <div class="contact-mini-card">
+            <div class="contact-mini-label">Levittown Office</div>
+            <div class="contact-mini-val">4141 Woerner Ave, Suite 4A<br>Levittown, PA 19057<br>Phone: <a href="tel:2159432230">215-943-2230</a></div>
+          </div>
+        </div>
+        <div class="contact-mini-card">
+          <div class="contact-mini-label">Email</div>
+          <div class="contact-mini-val">
+            <a href="mailto:info@ambrictech.com">info@ambrictech.com</a> · 
+            <a href="mailto:joem@ambrictech.com">joem@ambrictech.com</a> · 
+            <a href="mailto:micheleh@ambrictech.com">micheleh@ambrictech.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div>
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Our Engineering Services</h2>
+    </div>
+    <p style="font-size:15px;font-weight:300;color:var(--gray-700);line-height:1.7;max-width:440px;">Ambric has developed a full-service Engineering and Surveying Corporation that accommodates all needs from conceptual planning to final inspection.</p>
+  </div>
+  <div class="services-grid">
+
+    <!-- Geotechnical -->
+    <div class="service-card fade-up">
+      <span class="svc-num">01</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22V12M12 12L8 8M12 12l4-4M3 20h18M7 20v-4M17 20v-4M12 20v-2"/></svg>
+      </div>
+      <div class="svc-title">Geotechnical Engineering</div>
+      <p class="svc-desc">Subsurface investigations and foundation engineering across a full spectrum of systems and ground conditions.</p>
+      <ul class="svc-list">
+        <li>Soil borings, rock coring &amp; geophysical investigations</li>
+        <li>Shallow foundations: spread footings, mat foundations</li>
+        <li>Deep foundations: piles, caissons, helical piers</li>
+        <li>Dynamic compaction &amp; compaction grouting</li>
+        <li>Vibrated concrete/stone columns</li>
+        <li>Geotextile earth reinforcing, modular retaining walls</li>
+      </ul>
+    </div>
+
+    <!-- Civil Engineering -->
+    <div class="service-card fade-up">
+      <span class="svc-num">02</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="svc-title">Civil Engineering / Land Development</div>
+      <p class="svc-desc">Complete site civil development plans from stormwater management to full utility design.</p>
+      <ul class="svc-list">
+        <li>Stormwater management computations, design &amp; plans</li>
+        <li>Sediment &amp; erosion control design</li>
+        <li>Utility design: storm, sanitary &amp; water</li>
+        <li>Act 537, PNDI &amp; ERSA compliance</li>
+        <li>1–100 year storm analysis &amp; underground piping design</li>
+        <li>Landscape design &amp; site development plans</li>
+      </ul>
+    </div>
+
+    <!-- Environmental -->
+    <div class="service-card fade-up">
+      <span class="svc-num">03</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="svc-title">Environmental Engineering</div>
+      <p class="svc-desc">Phase I and Phase II Environmental Site Assessments for private and public sector clients throughout the tristate region.</p>
+      <ul class="svc-list">
+        <li>Phase I Environmental Site Assessments</li>
+        <li>Phase II Environmental Site Assessments</li>
+      </ul>
+    </div>
+
+    <!-- Land Surveying -->
+    <div class="service-card fade-up">
+      <span class="svc-num">04</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="svc-title">Land Surveying</div>
+      <p class="svc-desc">Full-range surveying services for development, construction, and legal purposes with precision and timeliness.</p>
+      <ul class="svc-list">
+        <li>Boundary &amp; property surveys</li>
+        <li>Topography surveys</li>
+        <li>ALTA surveys</li>
+        <li>Construction layout</li>
+        <li>Settlement monitoring</li>
+      </ul>
+    </div>
+
+    <!-- Forensic -->
+    <div class="service-card fade-up">
+      <span class="svc-num">05</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="svc-title">Forensic Engineering</div>
+      <p class="svc-desc">Determining causes of failures in concrete, soils, and structural systems. Two decades of forensic experience.</p>
+      <ul class="svc-list">
+        <li>Cracking of sidewalks &amp; floor slabs</li>
+        <li>Foundation settlement investigation</li>
+        <li>Condition surveys of existing structures</li>
+        <li>Structural integrity evaluation &amp; repair design</li>
+        <li>Full-load testing supervision</li>
+      </ul>
+    </div>
+
+    <!-- Material Testing -->
+    <div class="service-card fade-up">
+      <span class="svc-num">06</span>
+      <div class="svc-icon">
+        <svg viewBox="0 0 24 24"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+      </div>
+      <div class="svc-title">Material Testing &amp; Inspection</div>
+      <p class="svc-desc">Engineering inspection services throughout the East Coast for private and public sector projects of all types.</p>
+      <ul class="svc-list">
+        <li>Soil: fill, compaction &amp; bearing tests</li>
+        <li>Deep foundation load testing &amp; installation inspection</li>
+        <li>Concrete testing, reinforcing steel &amp; masonry inspection</li>
+        <li>Structural steel on-site &amp; fabrication plant inspection</li>
+        <li>Fireproofing, pre-cast &amp; hardened concrete testing</li>
+        <li>Soil percolation / infiltration rates</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SITE PLANNING PROCESS -->
+<section class="process" id="process">
+  <span class="section-label">Site Planning &amp; Design</span>
+  <h2 class="section-title">From Concept to Completion</h2>
+  <p class="section-sub">Ambric provides integrated planning and design services, guiding owners and developers through every phase of the development process.</p>
+  <div class="process-grid">
+    <div class="process-step fade-up">
+      <div class="process-step-num">01</div>
+      <div class="process-step-title">Environmental</div>
+      <p class="process-step-desc">Phase I and Phase II Environmental Studies to identify and assess any existing site conditions or constraints.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">02</div>
+      <div class="process-step-title">Survey</div>
+      <p class="process-step-desc">Property and site survey to develop an existing conditions base plan for the proposed development.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">03</div>
+      <div class="process-step-title">Planning</div>
+      <p class="process-step-desc">Develop a conceptual plan of the proposed development superimposed onto the base plan for review.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">04</div>
+      <div class="process-step-title">Consulting</div>
+      <p class="process-step-desc">Meet and review preliminary plans with local agencies — city, township, county, and state — as necessary.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">05</div>
+      <div class="process-step-title">Field Testing</div>
+      <p class="process-step-desc">Infiltration testing, percolation testing, test borings, and other field testing to support civil design.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">06</div>
+      <div class="process-step-title">Civil Design</div>
+      <p class="process-step-desc">Full site civil development plans including sediment &amp; erosion control and stormwater management plans.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">07</div>
+      <div class="process-step-title">Geotechnical</div>
+      <p class="process-step-desc">Soil borings, rock coring, and geophysical services to determine the most suitable and economical foundation system.</p>
+    </div>
+    <div class="process-step fade-up">
+      <div class="process-step-num">08</div>
+      <div class="process-step-title">Construction</div>
+      <p class="process-step-desc">Consulting, construction survey layout, and full material testing &amp; inspection services during construction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRISTATE -->
+<div class="tristate">
+  <div class="tristate-left">
+    <span class="section-label">Coverage Area</span>
+    <h2 class="section-title">Serving the Tristate Region</h2>
+    <p>With offices in Colwyn and Levittown, PA, Ambric is strategically positioned to serve clients throughout Pennsylvania, New Jersey, and Delaware — with the responsiveness of a local firm and the depth of a regional leader.</p>
+  </div>
+  <div class="tristate-states">
+    <div class="state-pill"><span class="state-abbr">PA</span><span class="state-full">Pennsylvania</span></div>
+    <div class="state-pill"><span class="state-abbr">NJ</span><span class="state-full">New Jersey</span></div>
+    <div class="state-pill"><span class="state-abbr">DE</span><span class="state-full">Delaware</span></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Let's Build Something Together</h2>
+      <p class="contact-info-sub">Whether you're in early planning or ready to move forward, Ambric's team of licensed engineers and surveyors is ready to help. Reach out to either of our Pennsylvania offices.</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="contact-detail-lbl">Colwyn Office (Headquarters)</div>
+          <div class="contact-detail-val">100 Pine Street, Colwyn, PA 19023</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="contact-detail-lbl">Levittown Office</div>
+          <div class="contact-detail-val">4141 Woerner Avenue, Suite 4A, Levittown, PA 19057</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.2 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+        <div>
+          <div class="contact-detail-lbl">Phone</div>
+          <div class="contact-detail-val">
+            Colwyn: <a href="tel:2159288930">215-928-8930</a> &nbsp;|&nbsp; Levittown: <a href="tel:2159432230">215-943-2230</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <div class="contact-detail-lbl">Email</div>
+          <div class="contact-detail-val">
+            <a href="mailto:info@ambrictech.com">info@ambrictech.com</a><br>
+            <a href="mailto:joem@ambrictech.com">joem@ambrictech.com</a> &nbsp;|&nbsp; <a href="mailto:micheleh@ambrictech.com">micheleh@ambrictech.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Jane" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-input" placeholder="(215) 555-0100" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service Needed</label>
+        <select class="form-select">
+          <option value="">Select a service...</option>
+          <option>Geotechnical Engineering</option>
+          <option>Civil Engineering / Land Development</option>
+          <option>Environmental Engineering</option>
+          <option>Land Surveying</option>
+          <option>Forensic Engineering</option>
+          <option>Material Testing & Inspection</option>
+          <option>Site Planning & Design</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Description</label>
+        <textarea class="form-textarea" placeholder="Briefly describe your project or inquiry..."></textarea>
+      </div>
+      <button class="form-submit" id="submitBtn">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2024 Ambric Technology Corporation · Licensed Professional Engineers &amp; Surveyors · Colwyn, PA</span>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Site Planning</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  document.getElementById('submitBtn').addEventListener('click', function() {
+    this.textContent = 'Message Sent ✓';
+    this.style.background = '#3a8a5a';
+    setTimeout(() => { this.textContent = 'Send Message →'; this.style.background = ''; }, 3200);
+  });
+</script>
+</body>
+</html>
